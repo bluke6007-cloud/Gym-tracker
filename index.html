@@ -597,7 +597,9 @@ input[type="text"], select {
   /* Talks to Supabase over its REST interface. No login: the key below is the public anon key, and the tables allow it to read and write. */
   function supabaseStore() {
     var base = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/';
-    var H = { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY };
+    /* New publishable keys (sb_publishable_...) go in apikey only. Older anon keys (eyJ...) are also sent as a bearer token. */
+    var H = { apikey: SUPABASE_KEY };
+    if (/^eyJ/.test(SUPABASE_KEY)) H.Authorization = 'Bearer ' + SUPABASE_KEY;
     function call(path, opt) {
       opt = opt || {};
       var headers = Object.assign({}, H, opt.headers || {});
