@@ -1,12 +1,19 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Plate Log"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Plate Log</title>
+<meta name="claude:search" content="A personal gym app for tracking your strength maxes in kilograms. Every Push, Pull and Legs movement is already listed; you only type your best weight for 8 reps and your 1 rep max, and change them when you get stronger. Keeps a history of each change with a progress chart and a plate loader for the barbell.">
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 /* Layout: an app shell. Bottom tab bar, one screen at a time. Each split owns a barbell-plate colour (red 25, blue 20, green 10) that tints its screens, buttons and chart. Every movement row carries two number fields, 8 reps and 1 rep, that save as you type them. */
 :root {
-  --bg: #e8ebee;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --raise: #f1f3f5;
+  --raise: #f4f5f7;
   --ink: #11151a;
   --muted: #5b6671;
   --line: #d6dce1;
@@ -19,43 +26,8 @@
   --c-legs: #1f9d5c; --c-legs-t: #177a47;
   --cat: #2f6bf0; --cat-t: #2457cf;
   --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+  color-scheme: light;
   --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b0e11;
-    --surface: #14191e;
-    --raise: #1b2127;
-    --ink: #f0f3f5;
-    --muted: #8b97a3;
-    --line: #252d35;
-    --soft: #222a32;
-    --plate-edge: #4a5560;
-    --pr: #ff7a66;
-    --up: #4fd08a;
-    --c-push: #e8503a; --c-push-t: #ff7a66;
-    --c-pull: #3d78f5; --c-pull-t: #7ba2ff;
-    --c-legs: #25a862; --c-legs-t: #4fd08a;
-    --cat: #3d78f5; --cat-t: #7ba2ff;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0b0e11;
-  --surface: #14191e;
-  --raise: #1b2127;
-  --ink: #f0f3f5;
-  --muted: #8b97a3;
-  --line: #252d35;
-  --soft: #222a32;
-  --plate-edge: #4a5560;
-  --pr: #ff7a66;
-  --up: #4fd08a;
-  --c-push: #e8503a; --c-push-t: #ff7a66;
-  --c-pull: #3d78f5; --c-pull-t: #7ba2ff;
-  --c-legs: #25a862; --c-legs-t: #4fd08a;
-  --cat: #3d78f5; --cat-t: #7ba2ff;
-  color-scheme: dark;
 }
 .cat-push { --cat: var(--c-push); --cat-t: var(--c-push-t); }
 .cat-pull { --cat: var(--c-pull); --cat-t: var(--c-pull-t); }
@@ -159,6 +131,21 @@ a { color: inherit; text-decoration: none; }
 .addform input { flex: 1; min-width: 0; }
 .presets { display: flex; flex-wrap: wrap; gap: 8px; }
 
+/* strength by month */
+#trendStats .stat b { font-size: 38px; }
+#trendStats .stat b small { font-size: 14px; }
+#trendSeg { display: flex; width: 100%; }
+#trendSeg button { flex: 1; padding: 7px 4px; }
+.sample-tag { flex: 0 0 auto; font-size: 12px; font-weight: 600; color: var(--muted); border: 1px dashed var(--plate-edge); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.trend { width: 100%; min-height: 220px; }
+.trend svg { display: block; width: 100%; height: auto; }
+.trend .grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+.trend .base { stroke: var(--plate-edge); stroke-width: 1.2; }
+.trend .tick { fill: var(--muted); font: 11px var(--font-body); }
+.trend .endlabel { fill: var(--ink); font: 700 16px var(--font-display); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 /* training plan */
 .wk { display: flex; flex-direction: column; gap: 8px; }
 .wd { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--raise); min-width: 0; color: inherit; }
@@ -171,7 +158,7 @@ a { color: inherit; text-decoration: none; }
 .wd .nm { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: 0.015em; line-height: 1.1; }
 .wd .meta { color: var(--muted); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wd .tag { flex: 0 0 auto; font-size: 12px; font-weight: 600; color: var(--cat-t); background: color-mix(in srgb, var(--cat) 16%, var(--surface)); border-radius: 999px; padding: 3px 10px; }
-.calhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.calhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .calhead h2 { font-size: 26px; white-space: nowrap; min-width: 0; }
 .calnav { display: flex; gap: 6px; }
 .calnav .btn { min-width: 36px; padding: 0 10px; }
@@ -276,6 +263,8 @@ input[type="text"], select {
   .tile:active, .btn:active { transform: scale(0.985); }
 }
 </style>
+</head>
+<body>
 
 <div class="glow" id="glow" hidden></div>
 <div class="app">
@@ -292,6 +281,23 @@ input[type="text"], select {
       <p id="todayLine"></p>
     </div>
     <div class="tiles" id="tiles"></div>
+    <section class="panel" id="todayPanel" aria-labelledby="todayH" hidden>
+      <h2 id="todayH">Today's lineup</h2>
+      <div id="todayList"></div>
+    </section>
+    <section class="panel" aria-labelledby="trendH">
+      <div class="calhead"><h2 id="trendH">Strength by month</h2><span class="sample-tag" id="trendTag" hidden>Example data</span></div>
+      <div class="seg" id="trendSeg" role="group" aria-label="Show strength for">
+        <button type="button" data-trend="all" aria-pressed="true">Overall</button>
+        <button type="button" data-trend="push" aria-pressed="false">Push</button>
+        <button type="button" data-trend="pull" aria-pressed="false">Pull</button>
+        <button type="button" data-trend="legs" aria-pressed="false">Legs</button>
+      </div>
+      <div class="stats" id="trendStats"></div>
+      <div class="trend" id="trendChart"></div>
+      <div class="legend" id="trendLegend"></div>
+      <p class="hint" id="trendHint"></p>
+    </section>
     <section class="panel" aria-labelledby="recentH">
       <h2 id="recentH">Latest changes</h2>
       <div id="recentList"></div>
@@ -443,9 +449,6 @@ input[type="text"], select {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
-  /* Supabase settings. Fill these two in (see README.md). Leave them empty to keep numbers in this browser only. */
-  var SUPABASE_URL = 'https://hsxhapkesfnzmabguika.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_sCqWZ-AhV9LYXKW6b5PAgw_LC2OO8sQ';
   var CATS = ['push', 'pull', 'legs'];
   /* Weekly program, indexed by Date.getDay() (Sunday first). Six training days, Sunday rest. */
   var PLAN = ['rest', 'pull', 'push', 'legs', 'pull', 'push', 'legs'];
@@ -594,6 +597,31 @@ input[type="text"], select {
       removeBest: function (id) { return bc.doc(id).delete(); }
     };
   }
+  function localStore() {
+    function persist() { LS.set('platelog.v3', JSON.stringify({ moves: state.moves, bests: state.bests })); }
+    return {
+      kind: 'local',
+      subscribe: function () {
+        try {
+          var raw = JSON.parse(LS.get('platelog.v3') || '{}');
+          state.moves = (Array.isArray(raw.moves) ? raw.moves : []).filter(function (m) { return CATS.indexOf(m.cat) >= 0; });
+          state.bests = Array.isArray(raw.bests) ? raw.bests : [];
+        } catch (e) { state.moves = []; state.bests = []; }
+        state.movesReady = state.bestsReady = true; render();
+      },
+      saveMove: function (m) {
+        state.moves = state.moves.filter(function (x) { return x.id !== m.id; }).concat([m]);
+        persist(); render(); return Promise.resolve();
+      },
+      saveBest: function (b) { state.bests.push(b); persist(); render(); return Promise.resolve(); },
+      removeBest: function (id) { state.bests = state.bests.filter(function (b) { return b.id !== id; }); persist(); render(); return Promise.resolve(); }
+    };
+  }
+  function useLocal() { store = localStore(); state.mode = 'local'; store.subscribe(); }
+
+  /* Supabase settings. Fill these two in (see README.md). Leave them empty to keep numbers in this browser only. */
+  var SUPABASE_URL = 'https://hsxhapkesfnzmabguika.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_sCqWZ-AhV9LYXKW6b5PAgw_LC2OO8sQ';
   /* Talks to Supabase over its REST interface. No login: the key below is the public anon key, and the tables allow it to read and write. */
   function supabaseStore() {
     var base = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/';
@@ -680,11 +708,29 @@ input[type="text"], select {
   }
   function useLocal() { store = localStore(); state.mode = 'local'; store.subscribe(); }
 
-  function init() {
+  async function init() {
     render();
     setTimeout(function () { if (!(state.movesReady && state.bestsReady)) { state.slow = true; renderStatus(); } }, 10000);
-    if (SUPABASE_URL && SUPABASE_KEY) { store = supabaseStore(); state.mode = 'cloud'; store.subscribe(); renderStatus(); }
-    else useLocal();
+    /* Supabase first. A published artifact page blocks calls to other sites, so when it cannot be reached this falls through to the saved-to-your-account store. */
+    if (SUPABASE_URL && SUPABASE_KEY) {
+      var ok = false;
+      try {
+        var ctl = new AbortController(), tm = setTimeout(function () { ctl.abort(); }, 4000);
+        var hh = { apikey: SUPABASE_KEY }; if (/^eyJ/.test(SUPABASE_KEY)) hh.Authorization = 'Bearer ' + SUPABASE_KEY;
+        var pr = await fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/moves?select=id&limit=1', { headers: hh, signal: ctl.signal });
+        clearTimeout(tm); ok = pr.ok;
+      } catch (e) { ok = false; }
+      if (ok) { store = supabaseStore(); state.mode = 'cloud'; state.backend = 'supabase'; store.subscribe(); renderStatus(); return; }
+    }
+    var c = window.claude;
+    if (!c || !c.use) { useLocal(); return; }
+    try {
+      var res = await Promise.all([c.use('user'), c.use('db')]);
+      var user = res[0], db = res[1];
+      var uid = user ? await user.id() : null;
+      if (db && uid) { store = cloudStore(db, uid); state.mode = 'cloud'; store.subscribe(); renderStatus(); }
+      else useLocal();
+    } catch (e) { useLocal(); }
   }
 
   /* ---------- actions ---------- */
@@ -737,13 +783,13 @@ input[type="text"], select {
   function statusText() {
     if (state.failed) return { t: 'Can’t reach your saved numbers', warn: true };
     if (!(state.movesReady && state.bestsReady)) return { t: state.slow ? 'Still connecting…' : 'Loading…', warn: state.slow };
-    return { t: state.mode === 'cloud' ? 'Saved to Supabase' : 'Saved in this browser', warn: false };
+    return { t: state.mode === 'cloud' ? (state.backend === 'supabase' ? 'Saved to Supabase' : 'Saved · private to you') : 'Saved in this browser', warn: false };
   }
   function renderStatus() {
     var s = statusText();
     ['statusL', 'statusH', 'statusC', 'statusM', 'statusP'].forEach(function (id) { var el = $(id); el.textContent = s.t; el.className = 'status' + (s.warn ? ' warn' : ''); });
     $('loadMsg').textContent = state.slow ? 'This is taking a while. Your numbers are still safe.' : 'Opening your saved numbers.';
-    $('foot').textContent = state.mode === 'local' && state.movesReady ? 'Numbers are stored in this browser only. Add your Supabase keys in index.html to keep them everywhere.' : '';
+    $('foot').textContent = state.mode === 'local' && state.movesReady ? 'Numbers are stored in this browser. Open the page signed in to keep them across devices.' : '';
   }
   function renderHome() {
     var now = new Date(), act = activeMoves(), n = act.filter(isSet).length;
@@ -766,7 +812,108 @@ input[type="text"], select {
       var d = prev ? '<span class="delta' + (b.w < prev.w ? ' down' : '') + '">' + signed(b.w - prev.w) + ' kg</span>' : '';
       html += '<a class="rrow cat-' + m.cat + '" href="#' + esc(m.id) + '" data-go="' + esc(m.id) + '"><span class="tx"><span class="nm">' + esc(m.name) + '</span><span class="meta">' + repWord(b.r) + ' · ' + esc(dayLabel(dayKey(b.ts))) + '</span></span><span><span class="val">' + fmt(b.w) + '<small>KG</small></span>' + d + '</span></a>';
     });
+    var tp = $('todayPanel'), tl = '';
+    if (tk !== 'rest') {
+      act.filter(function (m) { return m.cat === tk; }).forEach(function (m) {
+        var a = cur(m.id, 6), o = cur(m.id, 1);
+        var v = (a ? a.w + '<small>KG × 8</small>' : '<small>—</small>') ;
+        var meta = o ? '1 rep ' + o.w + ' kg' : (a ? 'Est. 1 rep ' + est1(a.w) + ' kg' : 'Not set yet');
+        tl += '<a class="rrow cat-' + tk + '" href="#' + esc(m.id) + '" data-go="' + esc(m.id) + '"><span class="tx"><span class="nm">' + esc(m.name) + '</span><span class="meta">' + meta + '</span></span><span class="val">' + v + '</span></a>';
+      });
+    }
+    tp.hidden = !tl; $('todayList').innerHTML = tl;
+    renderTrend();
     $('recentList').innerHTML = html || '<p class="muted" style="margin:0">Nothing yet. Open Push, Pull or Legs and type your numbers.</p>';
+  }
+  /* ---------- strength by month ---------- */
+  var trendSel = 'all';
+  var SHORT_M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function mkey(ts) { var d = new Date(ts); return d.getFullYear() * 12 + d.getMonth(); }
+  function bestVal(b) { return b.r === 1 ? b.w : est1(b.w); } /* every number becomes an estimated 1 rep max */
+  function sampleBests() {
+    var now = new Date(), out = [];
+    var rows = [['push', 'Incline press', 50, 0.035], ['push', 'Shoulder press', 30, 0.03], ['push', 'Skull crushers', 25, 0.02],
+      ['pull', 'Lat pulldown', 60, 0.03], ['pull', 'Seated cable row', 55, 0.032], ['pull', 'T-bar row', 50, 0.04], ['pull', 'Hammer curl', 16, 0.02],
+      ['legs', 'Leg press', 140, 0.06], ['legs', 'Leg extension', 45, 0.04], ['legs', 'Leg curl', 40, 0.045]];
+    rows.forEach(function (r, ri) {
+      for (var i = 0; i < 6; i++) {
+        var w = Math.round(r[2] * (1 + r[3] * i + (i % 2 ? 0.004 : 0)) / 2.5) * 2.5;
+        out.push({ id: 'x' + ri + '-' + i, move: 'd-' + r[0] + '-' + r[1].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), r: 6, w: w, ts: new Date(now.getFullYear(), now.getMonth() - (5 - i), 10).getTime() });
+      }
+    });
+    return out;
+  }
+  /* Best estimated 1 rep max per movement per month, carried forward, shown as % change from that movement's first month. */
+  function trendData(bests) {
+    var byMove = {}, minM = Infinity, nowM = mkey(Date.now());
+    bests.forEach(function (b) {
+      var v = bestVal(b), k = mkey(b.ts); if (k < minM) minM = k;
+      (byMove[b.move] = byMove[b.move] || {})[k] = Math.max(byMove[b.move][k] || 0, v);
+    });
+    if (!isFinite(minM)) return null;
+    minM = Math.max(minM, nowM - 11);
+    var months = []; for (var k = minM; k <= nowM; k++) months.push(k);
+    var rows = [];
+    Object.keys(byMove).forEach(function (id) {
+      var m = moveById(id); if (!m) return;
+      var last = null, first = null, vals = months.map(function (k) { var v = byMove[id][k]; if (v) last = v; if (last && first === null) first = last; return last; });
+      /* a movement first logged before the window starts from its value at the window's first month */
+      if (first === null) return;
+      rows.push({ cat: m.cat, name: m.name, vals: vals, first: first, idx: vals.map(function (v) { return v ? (v / first) * 100 : null; }) });
+    });
+    if (!rows.length) return null;
+    function avg(list) { return months.map(function (_, i) { var xs = list.map(function (r) { return r.idx[i]; }).filter(function (x) { return x !== null; }); return xs.length ? xs.reduce(function (a, b) { return a + b; }, 0) / xs.length : null; }); }
+    var series = { all: avg(rows) };
+    CATS.forEach(function (c) { series[c] = avg(rows.filter(function (r) { return r.cat === c; })); });
+    return { months: months, rows: rows, series: series };
+  }
+  function renderTrend() {
+    var real = trendData(state.bests), sample = false, data = real;
+    if (!real || real.months.length < 2) { data = trendData(sampleBests()); sample = true; }
+    $('trendTag').hidden = !sample;
+    document.querySelectorAll('[data-trend]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-trend') === trendSel)); });
+    var sel = trendSel, line = data.series[sel], mo = data.months;
+    var firstI = line.findIndex(function (v) { return v !== null; }), lastV = line[line.length - 1];
+    var pct = lastV === null ? 0 : Math.round(lastV - 100);
+    var rows = data.rows.filter(function (r) { return sel === 'all' || r.cat === sel; });
+    var top = rows.map(function (r) { return { name: r.name, d: r.vals[r.vals.length - 1] - r.first }; }).sort(function (a, b) { return b.d - a.d; })[0];
+    var mName = function (k) { return SHORT_M[k % 12]; };
+    var cls = sel === 'all' ? '' : ' cat-' + sel;
+    $('trendStats').innerHTML =
+      '<div class="stat' + cls + '"><span class="sel">' + (sel === 'all' ? 'Overall' : CAT[sel].name) + '</span><b>' + (pct > 0 ? '+' : '') + pct + '<small>%</small></b><span class="d">since ' + mName(mo[firstI]) + '</span></div>' +
+      '<div class="stat' + cls + '"><span class="sel">Top mover</span><b>' + (top && top.d > 0 ? '+' : '') + fmt(Math.round((top ? top.d : 0) * 2) / 2) + '<small>KG</small></b><span class="d">' + esc(top ? top.name : 'None yet') + '</span></div>';
+    /* chart */
+    var el = $('trendChart'), W = Math.max(260, el.clientWidth || 320), H = 220, L = 46, R = 22, T = 26, B = 28, iw = W - L - R, ih = H - T - B;
+    var show = sel === 'all' ? ['push', 'pull', 'legs', 'all'] : [sel];
+    var all = []; show.forEach(function (k) { data.series[k].forEach(function (v) { if (v !== null) all.push(v); }); }); all.push(100);
+    var sc = niceScale(Math.min.apply(null, all), Math.max.apply(null, all), 4);
+    var X = function (i) { return mo.length === 1 ? L + iw / 2 : L + (iw * i) / (mo.length - 1); };
+    var Y = function (v) { return T + ih - ((v - sc.lo) / (sc.hi - sc.lo)) * ih; };
+    var colorOf = function (k) { return k === 'all' ? 'var(--ink)' : 'var(--c-' + k + ')'; };
+    var sv = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Strength by month, ' + (pct > 0 ? 'up ' : 'change ') + pct + ' percent">';
+    sv += '<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:' + colorOf(sel === 'all' ? 'all' : sel) + ';stop-opacity:0.28"/><stop offset="1" style="stop-color:' + colorOf(sel === 'all' ? 'all' : sel) + ';stop-opacity:0"/></linearGradient></defs>';
+    sc.ticks.forEach(function (t) {
+      var d = Math.round(t - 100);
+      sv += '<line class="' + (Math.abs(t - 100) < 1e-6 ? 'base' : 'grid') + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(t).toFixed(1) + '" y2="' + Y(t).toFixed(1) + '"/>';
+      sv += '<text class="tick" x="' + (L - 8) + '" y="' + (Y(t) + 4).toFixed(1) + '" text-anchor="end">' + (d > 0 ? '+' : '') + d + '%</text>';
+    });
+    var step = mo.length > 8 ? 2 : 1;
+    mo.forEach(function (k, i) { if ((mo.length - 1 - i) % step === 0) sv += '<text class="tick" x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + (i === 0 && mo.length > 1 ? 'start' : i === mo.length - 1 && mo.length > 1 ? 'end' : 'middle') + '">' + mName(k) + '</text>'; });
+    show.forEach(function (k) {
+      var ser = data.series[k], main = k === sel || (sel === 'all' && k === 'all'), pts = [];
+      ser.forEach(function (v, i) { if (v !== null) pts.push([X(i), Y(v), v]); });
+      if (!pts.length) return;
+      var path = pts.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ');
+      if (sel !== 'all' && pts.length > 1) sv += '<polygon points="' + pts[0][0].toFixed(1) + ',' + (T + ih) + ' ' + path + ' ' + pts[pts.length - 1][0].toFixed(1) + ',' + (T + ih) + '" style="fill:url(#tg)"/>';
+      sv += '<polyline points="' + path + '" fill="none" stroke-linejoin="round" stroke-linecap="round" style="stroke:' + colorOf(k) + ';stroke-width:' + (main ? 3.5 : 2) + ';opacity:' + (main ? 1 : 0.8) + '"/>';
+      if (main) pts.forEach(function (q, j) { var lastP = j === pts.length - 1; sv += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (lastP ? 6 : 4) + '" style="fill:' + (lastP ? colorOf(k) : 'var(--surface)') + ';stroke:' + colorOf(k) + ';stroke-width:2.5"/>'; });
+      if (main) { var lp = pts[pts.length - 1], dd = Math.round(lp[2] - 100); sv += '<text class="endlabel" x="' + lp[0].toFixed(1) + '" y="' + (lp[1] - 13).toFixed(1) + '" text-anchor="end">' + (dd > 0 ? '+' : '') + dd + '%</text>'; }
+    });
+    el.innerHTML = sv + '</svg>';
+    $('trendLegend').innerHTML = sel === 'all' ? '<span><i style="background:var(--ink)"></i>Overall</span>' + CATS.map(function (c) { return '<span><i style="background:var(--c-' + c + ')"></i>' + CAT[c].name + '</span>'; }).join('') : '';
+    $('trendHint').textContent = sample
+      ? 'Example numbers, so you can see the layout. Your own months replace these once you have saved numbers in two different months.'
+      : 'Each point is your best estimated 1 rep max in that month, as a % change from your first month. A month with no new number keeps the last one.';
   }
   function renderPlan() {
     var now = new Date(), y0 = now.getFullYear(), m0 = now.getMonth(), d0 = now.getDate();
@@ -950,6 +1097,7 @@ input[type="text"], select {
     var t = ev.target.closest('button'); if (!t) return;
     var cur0 = CATS.indexOf(state.route) >= 0 ? state.route : 'push';
     if (t.dataset.cal) { planOff = t.dataset.cal === '0' ? 0 : planOff + Number(t.dataset.cal); renderPlan(); return; }
+    if (t.dataset.trend) { trendSel = t.dataset.trend; renderTrend(); return; }
     if (t.dataset.preset) { addMove(t.dataset.preset, cur0); return; }
     if (t.dataset.step) {
       var inp = $(t.dataset.for), c0 = parseFloat(String(inp.value).replace(',', '.'));
@@ -995,10 +1143,11 @@ input[type="text"], select {
   $('barSel').value = String(state.bar);
   $('barSel').addEventListener('change', function () { state.bar = Number($('barSel').value); LS.set('platelog.bar', String(state.bar)); renderPlates(); });
   var rz = null;
-  window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { var m = curMove(); if (m && !$('viewMove').hidden) renderChart(recs(m.id, state.kind)); }, 150); });
+  window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { var m = curMove(); if (m && !$('viewMove').hidden) renderChart(recs(m.id, state.kind)); if (!$('viewHome').hidden) renderTrend(); }, 150); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden && state.movesReady) render(); });
 
   init();
 })();
 </script>
-</body></html>
+</body>
+</html>
